@@ -193,18 +193,6 @@ export default function App() {
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
             <a
-              href="#top"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateToFormSection('#top');
-              }}
-              className={`hover:text-[#18181B] transition-colors whitespace-nowrap shrink-0 ${
-                page === 'form' ? 'text-[#18181B]' : ''
-              }`}
-            >
-              Overview
-            </a>
-            <a
               href="#inquiry-studio"
               onClick={(e) => {
                 e.preventDefault();
@@ -401,21 +389,25 @@ export default function App() {
               </div>
             </section>
 
-            {/* About Us Teaser Band */}
+            {/* Why Trust Us? Section */}
             <section className="border-t border-[#E4DFD5] bg-white/70 py-12">
               <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                <div className="max-w-2xl">
+                <div className="max-w-3xl">
                   <div className="font-mono-tabular text-xs font-medium text-[#1E3A8A]">
-                    About Us · Heather &amp; Kevin
+                    Why Trust Us?
                   </div>
                   <h2 className="font-display text-2xl font-medium text-[#18181B] mt-1.5">
                     150 combined vacation days in Japan, engaged in Kyushu, and heading back in
                     January 2027.
                   </h2>
                   <p className="text-sm text-stone-600 mt-2 leading-relaxed">
-                    Read more about Heather&apos;s travels across Europe, the Arctic, Northern
-                    Africa, and Asia, alongside Kevin&apos;s deep roots across North America, Hong
-                    Kong, and Japan.
+                    Our recommendations aren&apos;t pulled from a brochure; they are built on
+                    extensive, real-world experience; including over 150 days spent navigating the
+                    nuances of Japan, comprehensive travel across nearly all of Europe, and
+                    firsthand journeys spanning Hong Kong, South Korea, China, New Zealand, North and
+                    South America (Canada, the US, Mexico, and Peru), the Middle East and North
+                    Africa (Egypt, Saudi Arabia, and Morocco), and the Arctic (Iceland and
+                    Greenland).
                   </p>
                 </div>
 
