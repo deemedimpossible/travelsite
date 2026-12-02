@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, Compass, Globe2, MapPin } from 'lucide-react';
 import { motion } from 'motion/react';
-import cardReturnVoyageImg from '../assets/images/card_return_voyage_1796195352383.jpg';
+import engagementPhoto from '../assets/images/20260513_182309(2)(1)(1)(1)(1).jpg';
+import { VisitedGlobe } from './VisitedGlobe';
 
 interface AboutUsPageProps {
   onStartInquiry: () => void;
@@ -15,11 +16,17 @@ const HEATHER_REGIONS = [
   'Egypt',
   'Saudi Arabia',
   'South Korea',
-  'Hong Kong',
-  'Guangzhou',
+  'China',
+  'Japan',
+  'Canada',
+  'United States',
+  'Mexico',
+  'Peru',
+  'Australia',
+  'New Zealand',
 ];
 
-const KEVIN_REGIONS = ['Canada', 'United States', 'Hong Kong', 'Japan'];
+const KEVIN_REGIONS = ['Canada', 'United States', 'Mexico', 'Hong Kong', 'Japan'];
 
 export function AboutUsPage({ onStartInquiry, onBackHome }: AboutUsPageProps) {
   return (
@@ -41,7 +48,7 @@ export function AboutUsPage({ onStartInquiry, onBackHome }: AboutUsPageProps) {
       </div>
 
       {/* Editorial Hero Split */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-6 flex flex-col justify-center">
           <div className="text-xs font-medium text-stone-500">
             HKK Concierge Travel · About Us · Heather &amp; Kevin
@@ -69,12 +76,12 @@ export function AboutUsPage({ onStartInquiry, onBackHome }: AboutUsPageProps) {
         </div>
 
         <div className="lg:col-span-6">
-          <div className="h-full min-h-[260px] lg:min-h-[340px] rounded-2xl overflow-hidden border border-[#E4DFD5] bg-stone-200 relative">
+          <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden border border-[#E4DFD5] bg-stone-200 relative">
             <img
-              src={cardReturnVoyageImg}
-              alt="Open passport with travel stamps, espresso cup, and handwritten itinerary notebook"
+              src={engagementPhoto}
+              alt="Heather and Kevin getting engaged overlooking terraced hills and the coast in Kyushu, Japan at sunset"
               referrerPolicy="no-referrer"
-              className="w-full h-full lg:h-full object-cover"
+              className="w-full h-full object-cover object-[96%_58%]"
             />
           </div>
         </div>
@@ -118,6 +125,9 @@ export function AboutUsPage({ onStartInquiry, onBackHome }: AboutUsPageProps) {
         </div>
       </section>
 
+      {/* Interactive Rotating Footprint Globe */}
+      <VisitedGlobe />
+
       {/* Co-Founder Travel Footprints */}
       <section className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
         <article className="bg-white border border-[#E4DFD5] rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
@@ -134,8 +144,9 @@ export function AboutUsPage({ onStartInquiry, onBackHome }: AboutUsPageProps) {
             <p className="text-sm sm:text-base text-stone-600 leading-relaxed mt-3">
               Heather brings deep curiosity for ambitious geography and distinct cultural landscapes.
               Her travels span most countries across Europe alongside Arctic expeditions to Iceland
-              and Greenland, journeys through Northern Africa, Egypt, and Saudi Arabia, and city
-              stays across South Korea, Hong Kong, and Guangzhou.
+              and Greenland, journeys through Northern Africa, and the Middle East, East Asian
+              travels in South Korea, China, and Japan, plus Canada, the United States, Mexico,
+              Peru, Australia, and New Zealand.
             </p>
           </div>
 
@@ -161,9 +172,9 @@ export function AboutUsPage({ onStartInquiry, onBackHome }: AboutUsPageProps) {
               North America &amp; East Asia in depth
             </h2>
             <p className="text-sm sm:text-base text-stone-600 leading-relaxed mt-3">
-              Kevin has spent extensive time across Canada, the United States, Hong Kong, and Japan—
-              building an instinct for neighborhood rhythm, seamless transit, memorable dining, and
-              pacing trips so every day feels effortless rather than over-scheduled.
+              Kevin has spent extensive time across Canada, the United States, Mexico, Hong Kong, and
+              Japan—building an instinct for neighborhood rhythm, seamless transit, memorable dining,
+              and pacing trips so every day feels effortless rather than over-scheduled.
             </p>
           </div>
 

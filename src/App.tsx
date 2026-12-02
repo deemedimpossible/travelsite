@@ -179,7 +179,7 @@ export default function App() {
 
       {/* Top Bar Contract: Brand wordmark — 5 single-line nav links — 1 primary CTA */}
       <header className="sticky top-0 z-30 bg-[#F7F5F0]/95 backdrop-blur-sm border-b border-[#E4DFD5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3 md:gap-8">
           <a
             href="#top"
             onClick={(e) => {
@@ -318,6 +318,13 @@ export default function App() {
                       {requests.length > 0
                         ? `My Trips (${requests.length})`
                         : 'My Trips'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openPage('about')}
+                      className="md:hidden inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium text-[#18181B] bg-white hover:bg-[#EDE9E0] border border-[#E4DFD5] rounded-lg transition-colors whitespace-nowrap"
+                    >
+                      About Us
                     </button>
                     <button
                       type="button"
