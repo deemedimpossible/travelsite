@@ -1,5 +1,6 @@
 import { ArrowRight, Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import heroLoungeImg from './assets/images/hero_concierge_lounge_1796195351619.jpg';
 import { AboutUsPage } from './components/AboutUsPage';
 import { BoardingPassPreview } from './components/BoardingPassPreview';
 import { ConfettiCanvas } from './components/ConfettiCanvas';
@@ -336,7 +337,7 @@ export default function App() {
                 <div className="lg:col-span-6">
                   <div className="h-full min-h-[240px] lg:min-h-[320px] rounded-2xl overflow-hidden border border-[#E4DFD5] bg-stone-200 relative">
                     <img
-                      src="/src/assets/images/hero_concierge_lounge_1796195351619.jpg"
+                      src={heroLoungeImg}
                       alt="HKK Concierge Travel desk with leather passport holder, brass compass, linen stationery, and luggage tag"
                       referrerPolicy="no-referrer"
                       className="w-full h-full lg:h-full object-cover"

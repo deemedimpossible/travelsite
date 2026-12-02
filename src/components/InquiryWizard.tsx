@@ -16,6 +16,8 @@ import {
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import cardNewDestinationImg from '../assets/images/card_new_destination_1796195352116.jpg';
+import cardReturnVoyageImg from '../assets/images/card_return_voyage_1796195352383.jpg';
 import {
   AIRPORT_DIRECTORY,
   BUDGET_TIERS,
@@ -31,6 +33,7 @@ import {
   type YesNo,
 } from '../data/travelForm';
 import { playPassportStamp, playSoftClick } from '../utils/sound';
+import { submitTravelInquiry } from '../utils/submitForm';
 
 interface InquiryWizardProps {
   form: TravelFormState;
@@ -215,14 +218,14 @@ export function InquiryWizard({
       const payload =
         form.flightBooked === 'No'
           ? {
-              flightBooked: 'No',
+              flightBooked: 'No' as const,
               destination: form.destination.trim(),
               travelMonth: form.travelMonth,
               duration: form.duration,
               budget: form.budget,
             }
           : {
-              flightBooked: 'Yes',
+              flightBooked: 'Yes' as const,
               destination: form.destination.trim(),
               flightNumber: form.flightNumber.trim().toUpperCase(),
               landDate: form.landDate,
@@ -234,23 +237,15 @@ export function InquiryWizard({
               excitedFor: form.firstTime === 'Yes' ? joinTripleNotes(form.excitedFor) : '',
             };
 
-      const res = await fetch('/api/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setErrorMsg(data.error || 'Unable to submit your inquiry right now. Please try again.');
-        setSubmitting(false);
-        return;
-      }
-
+      const data = await submitTravelInquiry(payload);
       playPassportStamp(soundEnabled);
-      onSubmitted(data.referenceCode || 'HKK-CONFIRMED');
-    } catch {
-      setErrorMsg('Network error while connecting to HKK Concierge Travel. Please try again.');
+      onSubmitted(data.referenceCode);
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error && err.message
+          ? err.message
+          : 'Unable to submit your inquiry right now. Please try again.'
+      );
     } finally {
       setSubmitting(false);
     }
@@ -434,7 +429,7 @@ export function InquiryWizard({
                         <Plane className="w-8 h-8" />
                       </div>
                       <img
-                        src="/src/assets/images/card_return_voyage_1796195352383.jpg"
+                        src={cardReturnVoyageImg}
                         alt="Open passport with stamps and espresso beside travel notes"
                         referrerPolicy="no-referrer"
                         className="relative z-10 w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
@@ -476,7 +471,7 @@ export function InquiryWizard({
                         <Compass className="w-8 h-8" />
                       </div>
                       <img
-                        src="/src/assets/images/card_new_destination_1796195352116.jpg"
+                        src={cardNewDestinationImg}
                         alt="Folded coastal map, film camera, and blank linen travel journal"
                         referrerPolicy="no-referrer"
                         className="relative z-10 w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"

@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, Compass, Globe2, MapPin } from 'lucide-react';
 import { motion } from 'motion/react';
+import cardReturnVoyageImg from '../assets/images/card_return_voyage_1796195352383.jpg';
 
 interface AboutUsPageProps {
   onStartInquiry: () => void;
@@ -70,7 +71,7 @@ export function AboutUsPage({ onStartInquiry, onBackHome }: AboutUsPageProps) {
         <div className="lg:col-span-6">
           <div className="h-full min-h-[260px] lg:min-h-[340px] rounded-2xl overflow-hidden border border-[#E4DFD5] bg-stone-200 relative">
             <img
-              src="/src/assets/images/card_return_voyage_1796195352383.jpg"
+              src={cardReturnVoyageImg}
               alt="Open passport with travel stamps, espresso cup, and handwritten itinerary notebook"
               referrerPolicy="no-referrer"
               className="w-full h-full lg:h-full object-cover"

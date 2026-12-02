@@ -25,6 +25,7 @@ import {
   type TravelFormState,
 } from '../data/travelForm';
 import { playPassportStamp, playSoftClick } from '../utils/sound';
+import { submitTravelInquiry } from '../utils/submitForm';
 import { TripCostCalculator } from './TripCostCalculator';
 
 interface MyRequestsPageProps {
@@ -156,14 +157,14 @@ export function MyRequestsPage({
       const payload =
         draftForm.flightBooked === 'No'
           ? {
-              flightBooked: 'No',
+              flightBooked: 'No' as const,
               destination: draftForm.destination.trim(),
               travelMonth: draftForm.travelMonth,
               duration: draftForm.duration,
               budget: draftForm.budget,
             }
           : {
-              flightBooked: 'Yes',
+              flightBooked: 'Yes' as const,
               destination: draftForm.destination.trim(),
               flightNumber: draftForm.flightNumber.trim().toUpperCase(),
               landDate: draftForm.landDate,
@@ -177,18 +178,7 @@ export function MyRequestsPage({
                 draftForm.firstTime === 'Yes' ? joinTripleNotes(draftForm.excitedFor) : '',
             };
 
-      const res = await fetch('/api/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setEditError(data.error || 'Could not resubmit to HKK Concierge right now.');
-        setResubmitting(false);
-        return;
-      }
-
+      const data = await submitTravelInquiry(payload);
       playPassportStamp(soundEnabled);
       onUpdateRequest({
         ...original,
@@ -207,8 +197,12 @@ export function MyRequestsPage({
       setFeedbackBanner(
         `Updated and sent to HKK Concierge (${data.referenceCode || original.referenceCode}).`
       );
-    } catch {
-      setEditError('Network error while re-submitting your updated inquiry.');
+    } catch (err) {
+      setEditError(
+        err instanceof Error && err.message
+          ? err.message
+          : 'Could not resubmit to HKK Concierge right now.'
+      );
     } finally {
       setResubmitting(false);
     }
